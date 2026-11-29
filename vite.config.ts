@@ -1,6 +1,7 @@
 // ABOUTME: Vite configuration with Preact, Tailwind, and prerendering.
-// ABOUTME: Enables SSG by crawling routes from the entry point.
+// ABOUTME: Prerenders the main site and includes the standalone trip page.
 
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -29,5 +30,11 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        japanTrip: fileURLToPath(new URL('./japan-trip/index.html', import.meta.url)),
+      },
+    },
   },
 })
